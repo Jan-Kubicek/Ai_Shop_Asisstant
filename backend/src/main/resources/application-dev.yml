@@ -11,6 +11,9 @@ logging:
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    # Jen pro vývoj. V produkci je nutné nastavit JWT_SECRET.
+    secret: ${JWT_SECRET:REPLACED_TEST_SECRET}
 
 springdoc:
   api-docs:
