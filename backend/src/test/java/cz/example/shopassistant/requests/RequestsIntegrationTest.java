@@ -37,7 +37,7 @@ class RequestsIntegrationTest {
     private static final String PASSWORD = "REPLACED_TEST_SECRET";
 
     @Container
-    static final MongoDBContainer MONGO = new MongoDBContainer("mongo:7");
+    static final MongoDBContainer MONGO = new MongoDBContainer("mongo:4.4");
 
     @DynamicPropertySource
     static void mongoProperties(DynamicPropertyRegistry registry) {
