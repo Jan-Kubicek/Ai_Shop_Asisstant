@@ -38,7 +38,7 @@ jobs:
             type=sha
 
       - name: Build a push backendu
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./backend
           push: true
@@ -57,7 +57,7 @@ jobs:
             type=sha
 
       - name: Build a push frontendu
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./frontend
           push: true
