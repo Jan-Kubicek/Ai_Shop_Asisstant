@@ -12,8 +12,8 @@ app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   jwt:
-    # Jen pro vývoj. V produkci je nutné nastavit JWT_SECRET.
-    secret: ${JWT_SECRET:vyvojove-tajemstvi-jwt-pro-localhost-nesmi-do-produkce}
+    # JWT_SECRET se vždy načítá z prostředí, nikdy není v repozitáři.
+    secret: ${JWT_SECRET:}
 
 springdoc:
   api-docs:

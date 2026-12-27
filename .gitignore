@@ -39,3 +39,25 @@ playwright-report/
 
 # --- Docker ---
 *.pid
+
+# --- Hygiena: soukromé klíče, certifikáty, data, skeny, dokumenty ---
+*.pem
+*.key
+*.pfx
+*.ovpn
+id_rsa*
+*.sql
+*.dump
+*.archive.gz
+*.docx
+*.ipynb
+*.har
+*.png
+*.jpg
+*.jpeg
+scan.json
+company.yaml
+scope.yaml
+output/
+screenshots/
+backups-metabase/

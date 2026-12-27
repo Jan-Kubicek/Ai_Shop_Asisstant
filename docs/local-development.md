@@ -21,15 +21,16 @@ docker compose -f docker-compose.dev.yml ps
 ~~~
 
 Kontejner <code>mongo</code> musí být ve stavu <code>healthy</code>.
-Pokud v projektu není soubor <code>.env</code>, použijí se vývojové
-výchozí hodnoty (<code>root/root</code> pro správu, <code>app/app</code>
-pro aplikaci). Tyto hodnoty nikdy nepoužívejte v produkci.
+Nejdřív vytvořte lokální <code>.env</code> z <code>.env.example</code>
+a doplňte vlastní hesla a <code>JWT_SECRET</code> – v repozitáři nejsou
+žádné výchozí hodnoty tajemství.
 
-Ověření přístupu aplikačního uživatele:
+Ověření přístupu aplikačního uživatele (hodnoty se berou z <code>.env</code>):
 
 ~~~bash
-docker exec ai-shop-assistant-dev-mongo-1 \
-  mongosh --quiet --host 0.0.0.0 -u app -p app \
+docker exec -e APP_USER="$MONGO_APP_USER" -e APP_PASS="$MONGO_APP_PASSWORD" \
+  ai-shop-assistant-dev-mongo-1 \
+  mongosh --quiet --host 0.0.0.0 -u "$APP_USER" -p "$APP_PASS" \
   --authenticationDatabase shopassistant \
   --eval "db.runCommand({ ping: 1 }).ok"
 ~~~
