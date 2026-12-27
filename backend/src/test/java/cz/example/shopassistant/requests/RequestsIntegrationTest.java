@@ -34,7 +34,7 @@ class RequestsIntegrationTest {
 
     private static final String USER_A = "a@example.com";
     private static final String USER_B = "b@example.com";
-    private static final String PASSWORD = "REPLACED_TEST_SECRET";
+    private static final String PASSWORD = java.util.UUID.randomUUID().toString();
 
     @Container
     static final MongoDBContainer MONGO = new MongoDBContainer("mongo:4.4");

@@ -36,7 +36,7 @@ import cz.example.shopassistant.users.UsersApi;
 class AuthIntegrationTest {
 
     private static final String EMAIL = "admin@example.com";
-    private static final String PASSWORD = "REPLACED_TEST_SECRET";
+    private static final String PASSWORD = java.util.UUID.randomUUID().toString();
 
     @Container
     static final MongoDBContainer MONGO = new MongoDBContainer("mongo:4.4");

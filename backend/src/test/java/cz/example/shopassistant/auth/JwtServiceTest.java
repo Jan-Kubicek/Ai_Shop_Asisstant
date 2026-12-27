@@ -13,7 +13,7 @@ import cz.example.shopassistant.users.UsersApi.UserAccount;
 class JwtServiceTest {
 
     private static final String SECRET =
-            "testovaci-tajemstvi-pro-jwt-ktere-ma-alespon-32-bajtu";
+            java.util.UUID.randomUUID().toString().repeat(2);
 
     private final JwtService jwtService = new JwtService(SECRET, 15, 14);
 
